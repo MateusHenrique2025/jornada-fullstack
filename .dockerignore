@@ -1,7 +1,7 @@
-node_modules
-dist
 .git
 .github
-Dockerfile
-.dockerignore
-npm-debug.log
+node_modules
+dist
+evidencias
+.env
+.env.*
