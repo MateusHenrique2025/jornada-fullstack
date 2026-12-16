@@ -1,32 +1,26 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
-    branches: [main]
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
-  test-and-build:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do código
+      - name: Obter código
         uses: actions/checkout@v4
-
-      - name: Configurar Node.js 22
+      - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-
+          node-version: '22'
       - name: Instalar dependências
         run: npm ci
-
-      - name: Rodar testes
+      - name: Executar testes
         run: npm test
-
       - name: Gerar build
         run: npm run build
-
-      - name: Construir imagem Docker
-        run: docker build -t jornada-fullstack .
